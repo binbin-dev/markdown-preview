@@ -81,6 +81,8 @@ final class ContentViewController: NSViewController {
     private static let stickyReleaseFraction: CGFloat = 1.0 / 3.0
 
     var activeHeadingDidChange: ((Int?) -> Void)?
+    /// Headings collected by the render that is about to become the article.
+    var renderedOutlineDidChange: (([OutlineHeading]) -> Void)?
     var selectedTextDidChange: ((String?) -> Void)?
     var zoomDidChange: ((CGFloat) -> Void)?
     var localMarkdownLinkActivated: ((URL) -> Void)?
@@ -144,6 +146,11 @@ final class ContentViewController: NSViewController {
             self.handleFirstDocumentPaint()
             SpareReaderPool.shared.documentDidPaint()
         }
+        webView.outlineDidRender = { [weak self] outline in
+            self?.renderedOutlineDidChange?(outline)
+        }
+        NotificationCenter.default.addObserver(self, selector: #selector(updatePointerTracking),
+                                               name: UserDefaults.didChangeNotification, object: nil)
         webView.taskCheckboxToggled = { [weak self] line, checked in
             self?.toggleTaskCheckbox(onLine: line, checked: checked)
         }

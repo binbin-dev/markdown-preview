@@ -202,6 +202,14 @@ final class SidebarViewController: NSViewController {
         displayOutline(outline, fileName: fileName)
     }
 
+    /// Applies headings the renderer collected during the walk that built the
+    /// preview, so the document is never parsed a second time for the sidebar.
+    func refreshOutline(outline: [OutlineHeading], fileName: String) {
+        // Invalidate the full-source cache: its value predates this outline.
+        lastRenderedMarkdown = nil
+        displayOutline(MarkdownTOC.tree(from: outline), fileName: fileName)
+    }
+
     /// An outline from a live edit replaces the first outline of the
     /// document, also one that is not here yet. The heading that the page
     /// reported for the text before the edit is not replayed on it: an
@@ -210,6 +218,7 @@ final class SidebarViewController: NSViewController {
         awaitsFirstOutline = false
     }
 
+    /// Live edits compute the outline away from the renderer and pass it here.
     func refreshOutline(outline: [TOCItem], fileName: String) {
         // Invalidate the full-source cache: its value predates this live outline.
         lastRenderedMarkdown = nil

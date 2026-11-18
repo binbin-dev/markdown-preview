@@ -26,6 +26,14 @@ extension DocumentMetadata {
         meta.fileURL = url
         meta.fileName = url?.lastPathComponent
             ?? NSLocalizedString("Untitled", comment: "Inspector file name when no document is open")
+        applyFileAttributes(to: &meta, url: url)
+
+        // The statistics below are a full pass each, and this runs on the main
+        // actor when a document opens. A document too large to preview is not
+        // worth stalling the window for; the file size and date above remain.
+        guard markdown.utf8.count <= DocumentSizePolicy.maximumPreviewBytes else {
+            return meta
+        }
 
         let split = MarkdownFrontmatter.split(markdown)
         if let raw = split.raw {
@@ -38,13 +46,14 @@ extension DocumentMetadata {
         meta.headingCount = counts.headings
         meta.imageCount = counts.images
         meta.linkCount = counts.links
-
-        if let url,
-           let attrs = try? FileManager.default.attributesOfItem(atPath: url.path) {
-            meta.modifiedDate = attrs[.modificationDate] as? Date
-            meta.fileSize = (attrs[.size] as? NSNumber)?.int64Value
-        }
         return meta
+    }
+
+    private nonisolated static func applyFileAttributes(to meta: inout DocumentMetadata, url: URL?) {
+        guard let url,
+              let attrs = try? FileManager.default.attributesOfItem(atPath: url.path) else { return }
+        meta.modifiedDate = attrs[.modificationDate] as? Date
+        meta.fileSize = (attrs[.size] as? NSNumber)?.int64Value
     }
 
     /// The inspector's word count without the rest of `make`, for callers that

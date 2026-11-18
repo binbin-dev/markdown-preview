@@ -2409,11 +2409,11 @@ extension NativeRendererView: DocumentEditor {
 
     /// The core has the headings after each change, with no parse.
     func currentOutline() -> [TOCItem]? {
-        MarkdownTOC.buildTree(outlineHeadings())
+        MarkdownTOC.tree(from: outlineHeadings())
     }
 
     /// The headings of the core in order (`mdcore_outline`).
-    func outlineHeadings() -> [MarkdownTOC.RawHeading] {
+    func outlineHeadings() -> [OutlineHeading] {
         var count = 0
         var titles: UnsafePointer<UInt8>?
         guard let headings = mdcore_outline(ctx, &count, &titles) else { return [] }
@@ -2421,7 +2421,7 @@ extension NativeRendererView: DocumentEditor {
             let title = titles.map {
                 String(decoding: UnsafeBufferPointer(start: $0 + heading.title_start, count: heading.title_end - heading.title_start), as: UTF8.self)
             } ?? ""
-            return MarkdownTOC.RawHeading(level: heading.level, title: title, sourceLine: heading.line)
+            return OutlineHeading(level: heading.level, title: title, sourceLine: heading.line)
         }
     }
 }

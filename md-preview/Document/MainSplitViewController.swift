@@ -46,6 +46,8 @@ final class MainSplitViewController: NSSplitViewController {
     private var sidebarCollapseObservation: NSKeyValueObservation?
     private var inspectorCollapseObservation: NSKeyValueObservation?
     var onLiveMetadataNeedsRefresh: (() -> Void)?
+    /// Name of the document whose render last drove the sidebar title.
+    private var currentDisplayFileName = ""
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -84,6 +86,16 @@ final class MainSplitViewController: NSSplitViewController {
         addSplitViewItem(sidebar)
         addSplitViewItem(content)
         addSplitViewItem(inspector)
+
+        // The preview's parse already met every heading; hand that list to
+        // the sidebar instead of parsing the document a second time.
+        contentViewController?.renderedOutlineDidChange = { [weak self] outline in
+            guard let self else { return }
+            self.sidebarViewController?.refreshOutline(
+                outline: outline,
+                fileName: self.currentDisplayFileName
+            )
+        }
 
         sidebarCollapseObservation = sidebar.observe(\.isCollapsed, options: [.new]) { [weak self] _, _ in
             DispatchQueue.main.async { [weak self] in
@@ -161,6 +173,11 @@ final class MainSplitViewController: NSSplitViewController {
         // No outline of this document under the name of the one before,
         // when the native renderer opens it in this call.
         outlineFileName = nil
+        currentDisplayFileName = fileName
+        // Prepare the sidebar first: a small document renders synchronously
+        // when `renderImmediately` is set, and its outline callback must find
+        // the new file's reset state in place.
+        sidebarViewController?.prepare(for: url)
         contentViewController?.display(
             markdown: markdown,
             sourceURL: url,

@@ -25,7 +25,7 @@ final class MarkdownTOCTests: XCTestCase {
             XCTAssertEqual(got.map(\.sourceLine), test.headings.map(\.line), test.source)
             XCTAssertEqual(got.map(\.title), test.headings.map(\.title), test.source)
             // The tree of these headings is the one that `parse` builds.
-            XCTAssertEqual(MarkdownTOC.buildTree(got), MarkdownTOC.parse(test.source), test.source)
+            XCTAssertEqual(MarkdownTOC.tree(from: got), MarkdownTOC.parse(test.source), test.source)
         }
     }
 

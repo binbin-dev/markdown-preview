@@ -193,6 +193,8 @@ final class MarkdownWebView: NSView, WKNavigationDelegate {
     /// finishes. Unlike heightDidChange, this also fires when the new
     /// document happens to lay out at the same height as the old one.
     var contentDidReplace: (() -> Void)?
+    /// Headings the render that produced the article met along the way.
+    var outlineDidRender: (([OutlineHeading]) -> Void)?
     var selectedTextDidChange: ((String?) -> Void)?
     /// Whether the reader has selected article text, for Copy as Plain Text.
     private var hasSelectedText = false
@@ -691,6 +693,7 @@ final class MarkdownWebView: NSView, WKNavigationDelegate {
         // same for a render that was on its way when page loads were
         // turned off: the hidden web view must not load it.
         guard generation == renderGeneration, !suppressesPageLoads else { return }
+        outlineDidRender?(rendered.outline)
         let fingerprint = RendererFingerprint(
             math: rendered.containsMath,
             mermaid: rendered.containsMermaid,
