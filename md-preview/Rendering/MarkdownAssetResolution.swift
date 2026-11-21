@@ -382,7 +382,17 @@ nonisolated enum MarkdownLinkTarget: Equatable {
               !url.path.hasPrefix(vendorPathPrefix),
               let file = MarkdownAssetResolution.fileURL(for: url) else { return nil }
         // fileURL(for:) works on the path alone and drops `#section`.
-        return isMarkdownDocument(file) ? .markdownFile(reattachingFragment(of: url, to: file)) : .file(file)
+        if isMarkdownDocument(file) {
+            return .markdownFile(reattachingFragment(of: url, to: file))
+        }
+        // A document sits next to anything. Open only the types the page
+        // itself may display (image, audio/video, PDF): a relative link to a
+        // `.command`, `.app` or executable must not become a one-click
+        // launcher. `md-asset` and `file` are blocked in `ExternalLinkPolicy`,
+        // so this is the only place that opens a local file, and it must stay
+        // narrow.
+        guard let servable = MarkdownAssetResolution.servableFile(for: url) else { return nil }
+        return .file(servable.url)
     }
 
     /// The place that a link goes to, as text for the reader: the address
