@@ -52,8 +52,6 @@
 "Each color has a separate value for the Light and Dark appearance. Picking the default color removes the override." = "Chaque couleur a une valeur distincte en modes clair et sombre. Choisir la couleur par défaut annule la personnalisation.";
 "Reset Colors" = "Réinitialiser les couleurs";
 "Restores the default Normal theme." = "Rétablit le thème Standard par défaut.";
-"Send anonymous crash reports" = "Envoyer des rapports de plantage anonymes";
-"Crash reports contain diagnostic details such as stack traces and OS and app versions. They may include technical file paths; Markdown Preview does not deliberately attach document contents or personal information." = "Les rapports de plantage contiennent des informations de diagnostic, comme les traces de pile et les versions de macOS et de l’app. Ils peuvent inclure des chemins de fichiers utilisés pour le diagnostic. Markdown Preview ne joint volontairement ni le contenu des documents ni des informations personnelles.";
 "Share anonymous usage analytics" = "Partager des données d’utilisation anonymes";
 "When enabled, Markdown Preview sends at most one event per day when the app becomes active, linked to a random installation identifier. It also sends the app version, macOS version, processor architecture, locale country or region, and system language. This is used only to count daily and monthly active installations, understand basic platform compatibility, and choose which languages to translate the app into. It does not send document contents, file names or paths, actions, screens, precise location, personal information, or advertising identifiers." = "Lorsque cette option est activée, Markdown Preview envoie au plus un événement par jour quand l’app devient active. Cet événement est associé à un identifiant d’installation aléatoire. Il inclut les versions de l’app et de macOS, l’architecture du processeur, le pays ou la région des réglages régionaux et la langue du système. Ces données servent uniquement à compter les installations actives par jour et par mois, à évaluer la compatibilité de base et à choisir les langues dans lesquelles traduire l’app. Aucun contenu de document, nom ou chemin de fichier, action, contenu d’écran, emplacement précis, renseignement personnel ou identifiant publicitaire n’est envoyé.";
 
@@ -63,7 +61,6 @@
 "Light" = "Clair";
 "Dark" = "Sombre";
 "Content Width" = "Largeur du contenu";
-"Normal" = "Standard";
 "Full Width" = "Pleine largeur";
 "Toggle Sidebar" = "Afficher ou masquer la barre latérale";
 "Hide Sidebar" = "Masquer la barre latérale";
@@ -114,7 +111,6 @@
 "Italic" = "Italique";
 "Strikethrough" = "Barré";
 "Inline Code" = "Code en ligne";
-"Link" = "Lien";
 "Bulleted List" = "Liste à puces";
 "Numbered List" = "Liste numérotée";
 "Checklist" = "Liste de tâches";
@@ -146,6 +142,8 @@
 "Copy" = "Copier";
 "Copy Markdown source to clipboard" = "Copier le code source Markdown dans le presse-papiers";
 "Copied" = "Copié";
+"Fill width" = "Remplir la largeur";
+"Fit diagram" = "Ajuster le diagramme";
 "Edit" = "Modifier";
 "Edit document" = "Modifier le document";
 "Stop editing and return to preview" = "Quitter le mode Édition et revenir à l’aperçu";
@@ -400,9 +398,7 @@
 "Opening files" = "Ouverture des fichiers";
 "Takes effect after you reopen Markdown Preview." = "Le changement s’applique à la prochaine ouverture de Markdown Preview.";
 "Turn this off to keep every line break as written." = "Désactivez cette option pour conserver les sauts de ligne tels qu’ils sont écrits.";
-"Crash reports" = "Rapports de plantage";
 "Analytics" = "Données d’utilisation";
-"Contains technical details, not document contents." = "Contient des informations techniques, sans le contenu des documents.";
 "At most one event a day, to count active installations." = "Au plus un événement par jour pour compter les installations actives.";
 "Details" = "Détails";
 "Discord Community" = "Communauté Discord";
@@ -504,6 +500,7 @@
 "Stop sharing this document?" = "Arrêter de partager ce document ?";
 "If you stop sharing, people with the link can no longer open this document, and its copy is deleted from the server." = "Si vous arrêtez le partage, le lien ne permettra plus d’ouvrir ce document et sa copie sera supprimée du serveur.";
 "This document is too large to share as a link." = "Ce document est trop volumineux pour être partagé par lien.";
+"**This document is too large to preview.**\n\nThe file is %1$@ and the preview limit is %2$@. Split it into smaller files, or open it in an editor that does not render Markdown." = "**Ce document est trop volumineux pour l’aperçu.**\n\nLe fichier fait %1$@ et la limite de l’aperçu est de %2$@. Divisez-le en fichiers plus petits ou ouvrez-le dans un éditeur qui n’affiche pas le Markdown.";
 "Too many links in a short time. Wait a minute, then try again." = "Trop de liens ont été créés en peu de temps. Réessayez dans une minute.";
 "Sharing reached its daily limit. Try again after %@." = "La limite quotidienne de partage a été atteinte. Réessayez après %@.";
 "You are offline. Connect to the internet, then try again." = "Vous êtes hors ligne. Connectez-vous à Internet, puis réessayez.";

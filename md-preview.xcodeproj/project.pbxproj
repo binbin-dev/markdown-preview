@@ -75,6 +75,7 @@
 		9A2040010000000000000006 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = "md-preview/ja.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		9A2040010000000000000007 /* pl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pl; path = "md-preview/pl.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		9A2040010000000000000008 /* fa */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fa; path = "md-preview/fa.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		9A2040010000000000000009 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = "md-preview/fr.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		9AC100010000000000000002 /* bin/markdown-preview */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "bin/markdown-preview"; sourceTree = "<group>"; };
 		9AF000000000000000000101 /* pele.global.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = pele.global.js; path = "md-preview/Vendor/Pele/pele.global.js"; sourceTree = "<group>"; };
 		9AF000000000000000000102 /* Pele-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = "Pele-LICENSE.txt"; path = "md-preview/Vendor/Pele/Pele-LICENSE.txt"; sourceTree = "<group>"; };
@@ -311,6 +312,7 @@
 				ja,
 				pl,
 				fa,
+				fr,
 			);
 			mainGroup = 9A0207B82FA0ED7C00092060;
 			minimizedProjectReferenceProxies = 1;
@@ -419,6 +421,7 @@
 				9A2040010000000000000006 /* ja */,
 				9A2040010000000000000007 /* pl */,
 				9A2040010000000000000008 /* fa */,
+				9A2040010000000000000009 /* fr */,
 			);
 			name = Localizable.strings;
 			sourceTree = "<group>";
